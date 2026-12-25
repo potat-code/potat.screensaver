@@ -26,17 +26,15 @@ func set_enabled(on: bool):
 func _ready():
 	rotation_degrees = -20
 	modulate.a = 0
+	var game_name = ProjectSettings.get_setting("application/config/name")
 	match OS.get_name():
 		"Windows":
 			var username = OS.get_environment("USERNAME")
 			music_file_location.text = "C:/Users/%s/AppData/Roaming/Godot/app_userdata/%s/Save/Music" % [
-				username,
-				ProjectSettings.get_setting("application/config/name")
+				username, game_name
 			]
-		"macOS":
-			print("Welcome to macOS!")
-		"Linux", "FreeBSD", "NetBSD", "OpenBSD", "BSD":
-			print("Welcome to Linux/BSD!")
+		"macOS", "Linux", "FreeBSD", "NetBSD", "OpenBSD", "BSD":
+			music_file_location.text = "~/.godot/app_userdata/%s" % game_name
 
 var is_copied_text_open = false
 func _on_music_file_location_pressed() -> void:
