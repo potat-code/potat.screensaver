@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cp2hwg7pcuarv"
+path="res://.godot/imported/First Steps.mp3-bce79d8c4d74674a42a0d9b179b6cf19.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/Celeste/First Steps.mp3"
+dest_files=["res://.godot/imported/First Steps.mp3-bce79d8c4d74674a42a0d9b179b6cf19.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

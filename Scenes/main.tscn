@@ -1,0 +1,398 @@
+[gd_scene format=3 uid="uid://vrefshylrehi"]
+
+[ext_resource type="Script" uid="uid://bj2t8cr1ep1rs" path="res://Scripts/main.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://jm3tudfecbqa" path="res://Scenes/slide.tscn" id="2_8gbba"]
+[ext_resource type="FontFile" uid="uid://c70444v6p34pl" path="res://Assets/JetBrainsMono[wght].ttf" id="3_jjvhh"]
+[ext_resource type="Script" uid="uid://klj71lky5yfg" path="res://Scripts/time.gd" id="5_21xkr"]
+[ext_resource type="Script" uid="uid://bpe7vbxexradk" path="res://Scripts/jukebox.gd" id="5_kry3j"]
+[ext_resource type="FontFile" uid="uid://561qmuo7yacr" path="res://Assets/Montserrat.ttf" id="6_6bp64"]
+[ext_resource type="AudioStream" uid="uid://cf7dxfrvhsydh" path="res://Assets/CassetteEject.mp3" id="6_21xkr"]
+[ext_resource type="Script" uid="uid://hgbpmm4jhawr" path="res://Scripts/visualiser.gd" id="7_344ge"]
+[ext_resource type="Script" uid="uid://2uocyv36lj4i" path="res://Scripts/music_help_modal.gd" id="7_d1ilt"]
+[ext_resource type="Script" uid="uid://dvoscobxxs7gu" path="res://Scripts/dynamic_scale_oversample.gd" id="8_6iyac"]
+[ext_resource type="Script" uid="uid://dimg4mga0h0cj" path="res://Scripts/close_music_modal.gd" id="9_hptm8"]
+[ext_resource type="Script" uid="uid://b2hysjyp67w3e" path="res://Scripts/audio_stream_player_2d.gd" id="11_6iyac"]
+[ext_resource type="Script" uid="uid://v3jgwpqfo4a5" path="res://Scripts/cassette_eject.gd" id="13_fdnlq"]
+
+[sub_resource type="FontVariation" id="FontVariation_344ge"]
+base_font = ExtResource("6_6bp64")
+variation_opentype = {
+2003265652: 900
+}
+opentype_features = {
+1936548720: 1
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_21xkr"]
+font = SubResource("FontVariation_344ge")
+font_size = 36
+
+[sub_resource type="FontVariation" id="FontVariation_d1ilt"]
+base_font = ExtResource("6_6bp64")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="Gradient" id="Gradient_d1ilt"]
+offsets = PackedFloat32Array(0, 0.5, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fevyy"]
+gradient = SubResource("Gradient_d1ilt")
+width = 24
+height = 24
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_fevyy"]
+color = Color(1, 1, 1, 1)
+grow_begin = -16.0
+grow_end = 0.0
+thickness = 8
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_h1bgf"]
+color = Color(0, 0, 0, 0.49803922)
+grow_begin = -16.0
+grow_end = -16.0
+thickness = 8
+
+[sub_resource type="Theme" id="Theme_ynf5e"]
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/font_sizes/font_size = 12
+Button/fonts/font = SubResource("FontVariation_d1ilt")
+HSlider/icons/grabber = SubResource("GradientTexture2D_fevyy")
+HSlider/icons/grabber_highlight = SubResource("GradientTexture2D_fevyy")
+HSlider/styles/grabber_area = SubResource("StyleBoxLine_fevyy")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxLine_fevyy")
+HSlider/styles/slider = SubResource("StyleBoxLine_h1bgf")
+
+[sub_resource type="FontVariation" id="FontVariation_o3pap"]
+base_font = ExtResource("6_6bp64")
+variation_opentype = {
+2003265652: 500
+}
+opentype_features = {
+1936548720: 1
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_6bp64"]
+font = SubResource("FontVariation_o3pap")
+font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_ystce"]
+font = SubResource("FontVariation_o3pap")
+font_size = 36
+
+[sub_resource type="FontVariation" id="FontVariation_ynf5e"]
+base_font = ExtResource("6_6bp64")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_344ge"]
+line_spacing = 0.0
+font = SubResource("FontVariation_ynf5e")
+font_size = 18
+
+[sub_resource type="FontVariation" id="FontVariation_hptm8"]
+base_font = ExtResource("3_jjvhh")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="Theme" id="Theme_344ge"]
+Button/font_sizes/font_size = 16
+Button/fonts/font = SubResource("FontVariation_hptm8")
+
+[node name="Main" type="Node2D" unique_id=967101859]
+script = ExtResource("1_bo1nx")
+slide = ExtResource("2_8gbba")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=627443932]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=267363806]
+layer = 0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1726295083]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.80784315, 0.23137255, 1)
+
+[node name="Time" type="HBoxContainer" parent="CanvasLayer" unique_id=970280331]
+z_index = 1000
+anchors_preset = -1
+anchor_left = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.5
+offset_top = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+alignment = 1
+script = ExtResource("5_21xkr")
+
+[node name="Label" parent="CanvasLayer/Time" unique_id=1207180724 instance_placeholder="res://Scenes/time_label.tscn"]
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="Jukebox" type="Control" parent="CanvasLayer" unique_id=2117694011]
+z_index = 1001
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_kry3j")
+
+[node name="SoundpackSwitcher" type="Control" parent="CanvasLayer/Jukebox" unique_id=1698608773]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 8.0
+offset_right = 197.0
+offset_bottom = 96.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Jukebox/SoundpackSwitcher" unique_id=768798761]
+layout_mode = 0
+offset_right = 85.0
+offset_bottom = 45.0
+text = "??????"
+label_settings = SubResource("LabelSettings_21xkr")
+
+[node name="Prev" type="Button" parent="CanvasLayer/Jukebox/SoundpackSwitcher" unique_id=1052209856]
+layout_mode = 1
+anchors_preset = -1
+offset_top = 40.0
+offset_right = 45.0
+offset_bottom = 56.0
+theme = SubResource("Theme_ynf5e")
+text = "Prev"
+
+[node name="New" type="Button" parent="CanvasLayer/Jukebox/SoundpackSwitcher" unique_id=384038094]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 98.0
+offset_top = 40.0
+offset_right = 122.0
+offset_bottom = 64.0
+theme = SubResource("Theme_ynf5e")
+theme_override_font_sizes/font_size = 12
+text = "+"
+
+[node name="Next" type="Button" parent="CanvasLayer/Jukebox/SoundpackSwitcher" unique_id=734227017]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 49.0
+offset_top = 40.0
+offset_right = 94.0
+offset_bottom = 56.0
+theme = SubResource("Theme_ynf5e")
+text = "Next"
+
+[node name="SongsLeft" type="Label" parent="CanvasLayer/Jukebox/SoundpackSwitcher" unique_id=362302306]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 126.0
+offset_top = 40.0
+offset_right = 154.0
+offset_bottom = 56.0
+grow_vertical = 2
+text = "---"
+label_settings = SubResource("LabelSettings_6bp64")
+
+[node name="MusicSwitcher" type="Control" parent="CanvasLayer/Jukebox" unique_id=667725183]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_right = -8.0
+offset_bottom = 64.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Jukebox/MusicSwitcher" unique_id=383171039]
+layout_mode = 1
+anchors_preset = -1
+offset_bottom = 45.0
+grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
+text = "??????"
+label_settings = SubResource("LabelSettings_ystce")
+horizontal_alignment = 2
+
+[node name="Skip" type="Button" parent="CanvasLayer/Jukebox/MusicSwitcher" unique_id=1378542338]
+layout_mode = 1
+anchors_preset = -1
+offset_left = -45.0
+offset_top = 40.0
+offset_bottom = 64.0
+grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
+theme = SubResource("Theme_ynf5e")
+text = "Skip"
+
+[node name="Volume" type="HSlider" parent="CanvasLayer/Jukebox/MusicSwitcher" unique_id=1156949838]
+layout_mode = 1
+anchors_preset = -1
+offset_left = -205.00005
+offset_top = 40.0
+offset_right = -45.000046
+offset_bottom = 64.0
+grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0.5)
+theme = SubResource("Theme_ynf5e")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Visualiser" type="Control" parent="CanvasLayer/Jukebox" unique_id=274905944]
+layout_mode = 1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("7_344ge")
+
+[node name="MusicHelpModal" type="Panel" parent="CanvasLayer" unique_id=925367515]
+oversampling_with_scale = 2
+z_index = 4000
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_right = 500.0
+offset_bottom = 182.19998
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("7_d1ilt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MusicHelpModal" unique_id=1327231216]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/MusicHelpModal/VBoxContainer" unique_id=859083355]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+text = "Music help"
+label_settings = SubResource("LabelSettings_21xkr")
+vertical_alignment = 2
+resize_font_to_fit = true
+minimum_font_size = 1
+maximum_font_size = 64
+script = ExtResource("8_6iyac")
+
+[node name="Paragraph" type="Label" parent="CanvasLayer/MusicHelpModal/VBoxContainer" unique_id=1956202938]
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 2
+size_flags_vertical = 3
+text = "To create a soundpack, make a folder with music files at the following location:"
+label_settings = SubResource("LabelSettings_344ge")
+resize_font_to_fit = true
+minimum_font_size = 1
+maximum_font_size = 32
+script = ExtResource("8_6iyac")
+
+[node name="MusicFileLocation" type="Button" parent="CanvasLayer/MusicHelpModal/VBoxContainer" unique_id=1845615720]
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 0
+theme = SubResource("Theme_344ge")
+text = "Windows: C:\\Users\\[YourUsername]\\AppData\\Roaming\\Godot\\app_userdata\\potat.screensaver\\Save\\Music"
+script = ExtResource("8_6iyac")
+
+[node name="Footer" type="Control" parent="CanvasLayer/MusicHelpModal/VBoxContainer" unique_id=698594819]
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ClickToCopy" type="Label" parent="CanvasLayer/MusicHelpModal/VBoxContainer/Footer" unique_id=416778349]
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+text = "[click to copy]"
+label_settings = SubResource("LabelSettings_344ge")
+horizontal_alignment = 2
+resize_font_to_fit = true
+minimum_font_size = 1
+maximum_font_size = 32
+script = ExtResource("8_6iyac")
+
+[node name="Confirmation" type="Label" parent="CanvasLayer/MusicHelpModal/VBoxContainer/Footer" unique_id=2113560406]
+modulate = Color(0.5, 1, 0.5, 0)
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+text = "copied!"
+label_settings = SubResource("LabelSettings_344ge")
+resize_font_to_fit = true
+minimum_font_size = 1
+maximum_font_size = 32
+script = ExtResource("8_6iyac")
+
+[node name="Okay" type="Button" parent="CanvasLayer/MusicHelpModal/VBoxContainer/Footer" unique_id=89463456]
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25
+anchor_right = 0.75
+anchor_bottom = 1.0
+offset_left = -18.5
+offset_right = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+focus_mode = 0
+theme = SubResource("Theme_ynf5e")
+text = "Okay"
+script = ExtResource("9_hptm8")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2099451065]
+bus = &"Jukebox"
+script = ExtResource("11_6iyac")
+
+[node name="CassetteEject" type="AudioStreamPlayer2D" parent="." unique_id=832329506]
+stream = ExtResource("6_21xkr")
+bus = &"Jukebox"
+script = ExtResource("13_fdnlq")
+
+[connection signal="pressed" from="CanvasLayer/Jukebox/SoundpackSwitcher/Prev" to="CanvasLayer/Jukebox" method="_on_prev_pressed"]
+[connection signal="pressed" from="CanvasLayer/Jukebox/SoundpackSwitcher/New" to="CanvasLayer/Jukebox" method="_on_new_pressed"]
+[connection signal="pressed" from="CanvasLayer/Jukebox/SoundpackSwitcher/Next" to="CanvasLayer/Jukebox" method="_on_next_pressed"]
+[connection signal="pressed" from="CanvasLayer/Jukebox/MusicSwitcher/Skip" to="CanvasLayer/Jukebox" method="_on_skip_pressed"]
+[connection signal="value_changed" from="CanvasLayer/Jukebox/MusicSwitcher/Volume" to="AudioStreamPlayer2D" method="_on_volume_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Jukebox/MusicSwitcher/Volume" to="CassetteEject" method="_on_volume_value_changed"]
+[connection signal="pressed" from="CanvasLayer/MusicHelpModal/VBoxContainer/MusicFileLocation" to="CanvasLayer/MusicHelpModal" method="_on_music_file_location_pressed"]
+[connection signal="pressed" from="CanvasLayer/MusicHelpModal/VBoxContainer/Footer/Okay" to="CanvasLayer/MusicHelpModal/VBoxContainer/Footer/Okay" method="_on_pressed"]

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bwj0od2tqr3uy"]
+
+[ext_resource type="FontFile" uid="uid://c70444v6p34pl" path="res://Assets/JetBrainsMono[wght].ttf" id="1_1qnem"]
+[ext_resource type="Script" uid="uid://drc0hs02recdn" path="res://Scripts/time_label.gd" id="2_4hw6t"]
+
+[sub_resource type="FontVariation" id="FontVariation_6iyac"]
+base_font = ExtResource("1_1qnem")
+variation_opentype = {
+2003265652: 800
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_ynf5e"]
+font = SubResource("FontVariation_6iyac")
+
+[node name="Label" type="Label" unique_id=1207180724]
+custom_minimum_size = Vector2(126, 0)
+size_flags_horizontal = 4
+size_flags_vertical = 3
+text = "0"
+label_settings = SubResource("LabelSettings_ynf5e")
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 999999
+script = ExtResource("2_4hw6t")
