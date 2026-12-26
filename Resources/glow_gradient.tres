@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dhfere1dh3gbg"]
+
+[ext_resource type="Shader" uid="uid://df1o5igx0gkje" path="res://Scripts/glow_gradient.gdshader" id="1_ur346"]
+
+[resource]
+shader = ExtResource("1_ur346")

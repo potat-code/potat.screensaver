@@ -33,11 +33,11 @@ func pulse_text(label: Label):
 	tween.set_parallel()
 	tweens[label] = tween
 	tween.tween_property(label, "modulate", Color.WHITE, 1.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
-	tween.tween_property(label, "scale:x", 1, 0.3).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUART)
+	tween.tween_property(label, "scale:x", 1, 0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
 
 func play_random_song():
 	if len(songs_left) == 0:
-		load_soundpack(current_soundpack)
+		load_soundpack(current_soundpack, false)
 		return
 	
 	var key = songs_left.keys().pick_random()
@@ -51,7 +51,7 @@ func play_random_song():
 	audio_player.stream = song
 	audio_player.play()
 
-func load_soundpack(soundpack: String):
+func load_soundpack(soundpack: String, play_cassette: bool = true):
 	songs_left.clear()
 	current_soundpack = soundpack
 	soundpack_index = soundpacks.find(current_soundpack)
@@ -59,6 +59,8 @@ func load_soundpack(soundpack: String):
 	last_soundpack.store_string(current_soundpack)
 	soundpack_title.text = current_soundpack
 	pulse_text(soundpack_title)
+	music_title.text = "New soundpack!"
+	pulse_text(music_title)
 	var file_names = DirAccess.get_files_at(MUSIC_BASE_PATH + current_soundpack)
 	var num_songs = 0
 	for file_name: String in file_names:
@@ -68,8 +70,9 @@ func load_soundpack(soundpack: String):
 	total_songs = num_songs
 	
 	audio_player.stop()
-	cassette_eject.play()
-	await get_tree().create_timer(0.5).timeout
+	if play_cassette:
+		cassette_eject.play()
+		await get_tree().create_timer(0.5).timeout
 	
 	if audio_player.finished.is_connected(play_random_song):
 		audio_player.finished.disconnect(play_random_song)

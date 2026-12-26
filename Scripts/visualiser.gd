@@ -15,18 +15,9 @@ var spectrum: AudioEffectSpectrumAnalyzerInstance
 var heights: Array[float] = []
 
 func _draw() -> void:
-	@warning_ignore("integer_division")
-	var width := total_width / VU_COUNT
+	var width: int = ceil(float(total_width) / VU_COUNT)
 	for i in VU_COUNT:
-		var max_height = heights[i]
-		#var height = lerp(min_height, max_height, ANIMATION_SPEED)
-		var height = max_height
-		#if height < 5.0:
-		#	height = randf_range(5, 10)
-		
-		if height <= 10.0:
-			var time = float(Time.get_ticks_msec()) * 0.01 + i * 0.5
-			height = sin(time) * 10
+		var height = heights[i]
 		
 		var origin_x = width * i
 		var origin_y = -height + total_height
@@ -39,7 +30,7 @@ func _draw() -> void:
 			color.lerp(Color.WHITE, 0.9), line_width
 		)
 
-
+var last_volume = -1.0
 func _process(_delta: float) -> void:
 	var window_size = DisplayServer.window_get_size()
 	total_width = window_size.x
@@ -53,18 +44,31 @@ func _process(_delta: float) -> void:
 	for i in range(1, VU_COUNT + 1):
 		var hz := i * FREQ_MAX / VU_COUNT
 		var magnitude := spectrum.get_magnitude_for_frequency_range(prev_hz, hz).length()
-		if current_volume > 0.0:
-			magnitude /= current_volume
+		magnitude /= current_volume
+		
 		var energy := clampf((MIN_DB + linear_to_db(magnitude)) / MIN_DB, 0, 1)
 		var height := energy * total_height * HEIGHT_SCALE
+		
+		if height <= 10.0 or current_volume <= 0:
+			var time = float(Time.get_ticks_msec()) * 0.01 + i * 0.5
+			if volume.value <= 0:
+				height = sin(time) * 50 + 50
+			else:
+				height = sin(time) * 10
+			if last_volume > 0 and current_volume <= 0:
+				height *= 3
+			
+			data.append(height)
+			prev_hz = hz
+			continue
+		
 		data.append(height)
 		prev_hz = hz
 	
+	last_volume = current_volume
+	
 	for i in VU_COUNT:
-		if data[i] > heights[i]:
-			heights[i] = data[i]
-		else:
-			heights[i] = lerpf(heights[i], data[i], ANIMATION_SPEED)
+		heights[i] = lerpf(heights[i], data[i], 1.0 if data[i] > heights[i] else ANIMATION_SPEED)
 
 	# Sound plays back continuously, so the graph needs to be updated every frame.
 	queue_redraw()

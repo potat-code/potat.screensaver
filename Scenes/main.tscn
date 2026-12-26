@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bj2t8cr1ep1rs" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://jm3tudfecbqa" path="res://Scenes/slide.tscn" id="2_8gbba"]
 [ext_resource type="FontFile" uid="uid://c70444v6p34pl" path="res://Assets/JetBrainsMono[wght].ttf" id="3_jjvhh"]
+[ext_resource type="Material" uid="uid://dhfere1dh3gbg" path="res://Resources/glow_gradient.tres" id="3_jkdf5"]
 [ext_resource type="Script" uid="uid://klj71lky5yfg" path="res://Scripts/time.gd" id="5_21xkr"]
 [ext_resource type="Script" uid="uid://bpe7vbxexradk" path="res://Scripts/jukebox.gd" id="5_kry3j"]
 [ext_resource type="FontFile" uid="uid://561qmuo7yacr" path="res://Assets/Montserrat.ttf" id="6_6bp64"]
@@ -114,8 +115,9 @@ slide = ExtResource("2_8gbba")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=267363806]
 layer = 0
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1726295083]
+[node name="Background" type="ColorRect" parent="CanvasLayer" unique_id=1726295083]
 z_index = -4096
+material = ExtResource("3_jkdf5")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

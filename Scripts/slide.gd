@@ -1,5 +1,7 @@
 extends Control
 
+const GLOW_GRADIENT: Material = preload("uid://dhfere1dh3gbg")
+
 var slides = []
 
 const SLIDE_IMAGES = 5
@@ -16,6 +18,7 @@ func _ready() -> void:
 		new_slide.anchor_left = 1
 		new_slide.anchor_right = 2
 		new_slide.anchor_bottom = 1
+		new_slide.material = GLOW_GRADIENT
 		add_child(new_slide)
 		slides.append(new_slide)
 	
